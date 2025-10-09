@@ -20,12 +20,21 @@ def main():
     # Get the text content
     book_text = get_book_text(book_path)
     
-    # 1. Print the word count
+    #start printing report 
+    print("============ BOOKBOT ============")
+    print(f"Analyzing book at {book_path}")
+        # 1. Get and print the total word count
+    print("----------- Word Count ----------")
     print(f"Found {word_count(book_text)} total words")
-    
-    # 2. Get and print the character frequency dictionary (alphabetic only, lowercase)
-    char_counts = characters_use_frequency(book_text)
-    print(char_counts)
-
+    # Printing character frequency report
+    print("--------- Character Count -------") 
+    char_counts = characters_use_frequency(book_text)  
+   # Sort characters by count in descending order
+    sorted_char_counts = sorted(char_counts.items(),
+    key=lambda item: item[1], reverse=True)
+    for char, count in sorted_char_counts:
+        print(f"{char}: {count}")
+   #print end of report
+    print("============= END ===============")
 if __name__ == "__main__":
     main()
